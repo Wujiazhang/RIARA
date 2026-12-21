@@ -1,16 +1,16 @@
-# RI-MELD
+# RIARA
 
-RI-MELD is a modified version of MELD for protein structure prediction. It improves the original MELD framework by introducing a rule-importance-based strategy to adaptively evaluate and update external restraints during molecular dynamics simulations.
+RIARA is a modified version of MELD for protein structure prediction. It improves the original MELD framework by introducing a rule-importance-based strategy to adaptively evaluate and update external restraints during molecular dynamics simulations.
 
-RI-MELD is designed to improve the use of noisy, sparse, or uncertain restraint information in restraint-guided protein folding simulations.
+RIARA is designed to improve the use of noisy, sparse, or uncertain restraint information in restraint-guided protein folding simulations.
 
 ## Method Overview
 
-RI-MELD is based on the MELD framework, which combines molecular dynamics simulations with external restraints to enhance protein structure sampling.
+RIARA is based on the MELD framework, which combines molecular dynamics simulations with external restraints to enhance protein structure sampling.
 
 In the original MELD-based adaptive scheme, the number of active restraints is sampled during the simulation, while a reward term is used to encourage the activation of additional restraints.
 
-In RI-MELD, this reward term is adaptively updated according to the rule-importance criterion. The rule importance evaluates whether recent changes in the active restraint set improve or worsen the restraint energy. Based on this evaluation, RI-MELD dynamically adjusts the restraint activation process during sampling.
+In RIARA, this reward term is adaptively updated according to the rule-importance criterion. The rule importance evaluates whether recent changes in the active restraint set improve or worsen the restraint energy. Based on this evaluation, RIARA dynamically adjusts the restraint activation process during sampling.
 
 This design reduces the dependence on manually selected reward parameters and provides a more adaptive way to use external restraint information.
 
@@ -81,7 +81,7 @@ Users can modify the corresponding input files and running scripts according to 
 
 ## Core Modification
 
-The core RI-MELD modification is provided in:
+The core RIARA modification is provided in:
 
 ```text
 modify.py
@@ -89,11 +89,11 @@ modify.py
 
 The implementation is based on the original MELD source code. The main modification is made to the `_run_param_mc()` function in `remd_runner.py`.
 
-Compared with the original MELD adaptive sampling scheme, RI-MELD updates the reward term dynamically using the rule-importance criterion. This allows the number of active restraints to be adjusted according to the energetic contribution of recent restraint updates during the simulation.
+Compared with the original MELD adaptive sampling scheme, RIARA updates the reward term dynamically using the rule-importance criterion. This allows the number of active restraints to be adjusted according to the energetic contribution of recent restraint updates during the simulation.
 
 ## Original MELD Source Code
 
-The RI-MELD implementation is modified based on the original MELD source code.
+The RIARA implementation is modified based on the original MELD source code.
 
 The original MELD repository is available at:
 
@@ -101,10 +101,10 @@ The original MELD repository is available at:
 https://github.com/maccallumlab/meld
 ```
 
-Users should first install the original MELD package and then apply the modification provided in `modify.py` to reproduce the RI-MELD implementation.
+Users should first install the original MELD package and then apply the modification provided in `modify.py` to reproduce the RIARA implementation.
 
 ## Notes
 
-This repository is intended to provide the key input files, example running scripts, and core algorithmic modification used in RI-MELD.
+This repository is intended to provide the key input files, example running scripts, and core algorithmic modification used in RIARA.
 
-The full simulation environment may depend on the user's local installation of MELD, OpenMM, CUDA, MPI, and other required scientific computing packages. Please make sure that the original MELD environment is correctly installed before applying the RI-MELD modification.
+The full simulation environment may depend on the user's local installation of MELD, OpenMM, CUDA, MPI, and other required scientific computing packages. Please make sure that the original MELD environment is correctly installed before applying the RIARA modification.
